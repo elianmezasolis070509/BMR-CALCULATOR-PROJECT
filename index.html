@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>BMR Calculator</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f6f8;
+            text-align: center;
+            padding: 40px;
+        }
+
+        .container {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            width: 300px;
+            margin: auto;
+            box-shadow: 0px 5px 15px rgba(0,0,0,0.2);
+        }
+
+        h2 {
+            margin-bottom: 20px;
+        }
+
+        input, select {
+            width: 90%;
+            padding: 8px;
+            margin: 8px 0;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+        }
+
+        button {
+            background-color: #007BFF;
+            color: white;
+            border: none;
+            padding: 10px;
+            width: 100%;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #0056b3;
+        }
+
+        #result {
+            margin-top: 15px;
+            font-weight: bold;
+        }
+
+        .info {
+            font-size: 12px;
+            color: gray;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+    <h2>BMR Calculator</h2>
+
+    <input type="number" id="weight" placeholder="Weight (kg)">
+    <input type="number" id="height" placeholder="Height (cm)">
+    <input type="number" id="age" placeholder="Age">
+
+    <select id="gender">
+        <option value="male">Male</option>
+        <option value="female">Female</option>
+    </select>
+
+    <button onclick="calculateBMR()">Calculate</button>
+
+    <div id="result"></div>
+
+    <div class="info">
+        This tool estimates Basal Metabolic Rate using the Mifflin-St Jeor equation.
+    </div>
+</div>
+
+<script>
+function calculateBMR() {
+    let w = parseFloat(document.getElementById("weight").value);
+    let h = parseFloat(document.getElementById("height").value);
+    let a = parseFloat(document.getElementById("age").value);
+    let g = document.getElementById("gender").value;
+
+    if (!w || !h || !a) {
+        document.getElementById("result").innerHTML = "Please fill all fields.";
+        return;
+    }
+
+    let bmr;
+
+    if (g === "male") {
+        bmr = 10*w + 6.25*h - 5*a + 5;
+    } else {
+        bmr = 10*w + 6.25*h - 5*a - 161;
+    }
+
+    let message = "";
+
+    if (bmr < 1400) {
+        message = "Below expected range";
+    } else if (bmr <= 2000) {
+        message = "Within expected range";
+    } else {
+        message = "Above expected range";
+    }
+
+    document.getElementById("result").innerHTML =
+        "Your BMR is: " + bmr.toFixed(2) + " kcal/day<br>" + message;
+}
+</script>
+
+</body>
+</html>
